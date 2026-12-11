@@ -14,7 +14,7 @@
           <div class="space-y-4 animate-slide-in-left">
             <div class="flex items-center space-x-2">
               <span class="tech-badge">Available for Hire</span>
-              <span class="flex items-center text-green-500">
+              <span class="flex items-center text-green-500 text-sm font-medium">
                 <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
                 Open to opportunities
               </span>
@@ -66,36 +66,56 @@
         <div class="relative animate-slide-in-right">
           <div class="relative">
             <!-- Main Card -->
-            <div class="card p-8 text-center space-y-6">
-              <div class="w-32 h-32 bg-gradient-primary rounded-full flex items-center justify-center mx-auto shadow-glow">
-                <Icon name="i-heroicons-code-bracket" class="w-16 h-16 text-white" />
+            <div class="card p-8 space-y-6">
+              <div class="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-dark-300">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center shadow-glow">
+                    <Icon name="i-heroicons-cpu-chip" class="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm">Active Engineering Stack</h3>
+                    <p class="text-xs text-gray-500 dark:text-dark-500">Full-Stack & Security</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-300 rounded-full text-xs font-semibold">
+                  Production Ready
+                </span>
               </div>
               
-              <div class="space-y-2">
-                <h3 class="heading-md gradient-text">Building Tomorrow's Solutions</h3>
-                <p class="text-caption">Today!</p>
+              <div class="space-y-3">
+                <p class="text-sm font-semibold text-gray-700 dark:text-dark-700">Core Expertise & Technologies:</p>
+                <div class="flex flex-wrap gap-2">
+                  <span v-for="tech in coreStack" :key="tech.name" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 dark:bg-dark-200 text-gray-800 dark:text-dark-700">
+                    <Icon :name="tech.icon" class="w-4 h-4 mr-1.5 text-primary-500" />
+                    {{ tech.name }}
+                  </span>
+                </div>
               </div>
 
               <!-- Stats -->
-              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-200 dark:border-dark-300">
-                <div class="text-center">
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-200 dark:border-dark-300 text-center">
+                <div>
                   <div class="text-2xl font-bold text-primary-500">38+</div>
                   <div class="text-caption">Projects</div>
                 </div>
-                <div class="text-center">
+                <div>
                   <div class="text-2xl font-bold text-accent-500">5+</div>
                   <div class="text-caption">Industries</div>
                 </div>
-                <div class="text-center">
+                <div>
                   <div class="text-2xl font-bold text-green-500">15+</div>
                   <div class="text-caption">Clients</div>
                 </div>
               </div>
             </div>
 
-            <!-- Floating Elements -->
-            <div class="absolute -top-4 -right-4 w-8 h-8 bg-accent-500 rounded-full animate-bounce-slow"></div>
-            <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-primary-500 rounded-full animate-bounce-slow" style="animation-delay: 1s;"></div>
+            <!-- Floating Badges -->
+            <div class="absolute -top-3 -right-3 px-3 py-1.5 bg-accent-500 text-white rounded-lg text-xs font-bold shadow-lg animate-float">
+              FastAPI & Go APIs
+            </div>
+            <div class="absolute -bottom-3 -left-3 px-3 py-1.5 bg-primary-500 text-white rounded-lg text-xs font-bold shadow-lg animate-float" style="animation-delay: 1.5s;">
+              Vue 3 & Flutter
+            </div>
           </div>
         </div>
       </div>
@@ -103,7 +123,9 @@
 
     <!-- Scroll Indicator -->
     <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-      <Icon name="i-heroicons-chevron-down" class="w-6 h-6 text-gray-400" />
+      <NuxtLink to="#about" aria-label="Scroll to About section">
+        <Icon name="i-heroicons-chevron-down" class="w-6 h-6 text-gray-400 hover:text-primary-500 transition-colors" />
+      </NuxtLink>
     </div>
   </section>
 </template>
@@ -122,9 +144,20 @@ const socialLinks = [
     url: 'https://sambuilds.co.ke'
   },
   {
-    name: 'LinkedIn',
-    icon: 'i-simple-icons-linkedin',
-    url: '#'
+    name: 'Email',
+    icon: 'i-heroicons-envelope',
+    url: 'mailto:sam@sambuilds.co.ke'
   }
 ]
+
+// Core Stack Items
+const coreStack = [
+  { name: 'Vue 3 & Nuxt', icon: 'i-simple-icons-vuedotjs' },
+  { name: 'Flutter', icon: 'i-simple-icons-flutter' },
+  { name: 'Go Backend', icon: 'i-simple-icons-go' },
+  { name: 'Python / FastAPI', icon: 'i-simple-icons-fastapi' },
+  { name: 'TensorFlow ML', icon: 'i-simple-icons-tensorflow' },
+  { name: 'PostgreSQL', icon: 'i-simple-icons-postgresql' }
+]
 </script>
+

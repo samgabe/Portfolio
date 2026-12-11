@@ -17,7 +17,7 @@
             :key="item.name"
             :to="item.href"
             class="nav-link"
-            :class="{ 'text-primary-500': $route.path === item.href }"
+            :class="{ 'text-primary-500 font-bold dark:text-primary-400': isItemActive(item.href) }"
           >
             {{ item.name }}
           </NuxtLink>
@@ -34,7 +34,9 @@
         <!-- Mobile Menu Button -->
         <button
           @click="mobileMenuOpen = !mobileMenuOpen"
-          class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-200 transition-colors"
+          class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-200 transition-colors focus-ring"
+          :aria-expanded="mobileMenuOpen"
+          aria-label="Toggle navigation menu"
         >
           <Icon
             :name="mobileMenuOpen ? 'i-heroicons-x-mark' : 'i-heroicons-bars-3'"
@@ -62,6 +64,7 @@
               :key="item.name"
               :to="item.href"
               class="nav-link px-2 py-1"
+              :class="{ 'text-primary-500 font-bold dark:text-primary-400': isItemActive(item.href) }"
               @click="mobileMenuOpen = false"
             >
               {{ item.name }}
@@ -69,7 +72,7 @@
             
             <div class="flex items-center justify-between px-2">
               <ThemeToggle />
-              <NuxtLink to="#contact" class="btn-primary text-sm">
+              <NuxtLink to="#contact" class="btn-primary text-sm" @click="mobileMenuOpen = false">
                 Get In Touch
               </NuxtLink>
             </div>
@@ -83,6 +86,7 @@
 <script setup>
 // Mobile menu state
 const mobileMenuOpen = ref(false)
+const activeSection = ref('home')
 
 // Navigation items
 const navigation = [
@@ -94,9 +98,49 @@ const navigation = [
   { name: 'Contact', href: '#contact' }
 ]
 
+const isItemActive = (href) => {
+  if (href === '/') {
+    return activeSection.value === 'home' || activeSection.value === ''
+  }
+  return href === `#${activeSection.value}`
+}
+
 // Close mobile menu on route change
 const route = useRoute()
 watch(() => route.path, () => {
   mobileMenuOpen.value = false
 })
+
+// Scroll spy logic
+onMounted(() => {
+  if (process.client) {
+    const sectionIds = ['home', 'about', 'skills', 'projects', 'experience', 'contact']
+
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          activeSection.value = entry.target.id
+        }
+      })
+    }
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -70% 0px',
+      threshold: 0
+    }
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions)
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    onUnmounted(() => {
+      observer.disconnect()
+    })
+  }
+})
 </script>
+

@@ -172,10 +172,10 @@ const tools = [
 
 // Currently learning
 const currentlyLearning = [
-  'Advanced TypeScript',
-  'Kubernetes',
-  'WebAssembly',
-  'Blockchain Development',
-  'Advanced ML Techniques'
+  'LiteRT On-Device ML',
+  'Event-Driven Microservices',
+  'Kubernetes Orchestration',
+  'WebAssembly Optimizations',
+  'Advanced Predictive AI'
 ]
 </script>

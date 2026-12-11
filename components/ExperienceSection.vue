@@ -146,59 +146,59 @@ const industries = [
   }
 ]
 
-// Success stories
+// Success stories aligned with flagship projects
 const successStories = [
   {
-    client: 'FarmTech Solutions Ltd',
+    client: 'Farm Pro Suite Ecosystem',
     icon: 'i-heroicons-sparkles',
-    challenge: 'Manual farm management leading to low productivity and resource waste.',
-    solution: 'Developed comprehensive farm management system with ML predictions and mobile app.',
-    result: '40% increase in crop yield, 30% reduction in resource usage.'
+    challenge: 'Manual farm tracking and resource allocation across agricultural operations.',
+    solution: 'Engineered a unified Flutter mobile app & Vue 3 dashboard backed by Go microservices & FastAPI crop prediction models.',
+    result: 'Delivered 40% yield increase for pilot farmers with automated ML crop disease insights.'
   },
   {
-    client: 'Unity Church Network',
+    client: 'Churchrly Platform',
     icon: 'i-heroicons-building-office',
-    challenge: 'Difficulty managing 10+ church locations with disconnected systems.',
-    solution: 'Created unified church management platform with mobile apps for members.',
-    result: 'Centralized management, 60% improvement in member engagement.'
+    challenge: 'Managing 10+ branch locations with fragmented member data & offline attendance logs.',
+    solution: 'Built a Kotlin Jetpack Compose mobile client & Go backend with real-time sync & contribution analytics.',
+    result: 'Centralized admin across 10+ locations with 60% boost in active community engagement.'
+  },
+  {
+    client: 'Staffpoint HR System',
+    icon: 'i-heroicons-users',
+    challenge: 'Slow, paper-based staff management, payroll processing, and attendance tracking.',
+    solution: 'Designed a Vue 3 & Go platform with PostgreSQL RBAC security & automated payroll generation.',
+    result: 'Reduced monthly payroll processing time by 80% across 5+ enterprise clients.'
   },
   {
     client: 'Luna Interior Designs',
     icon: 'i-heroicons-home',
-    challenge: 'Manual client management and portfolio tracking across multiple designers.',
-    solution: 'Built design management platform with role-based access and e-commerce.',
-    result: 'Streamlined operations, 50% increase in client acquisition.'
-  },
-  {
-    client: 'StaffPoint HR Agency',
-    icon: 'i-heroicons-users',
-    challenge: 'Paper-based employee management and payroll processing.',
-    solution: 'Implemented digital HR system with automated payroll and analytics.',
-    result: '80% reduction in processing time, real-time insights.'
+    challenge: 'Manual portfolio sharing, project budgeting, and role-based designer access.',
+    solution: 'Developed a high-performance Vue 3 portal with granular RBAC authorization & e-commerce showcase.',
+    result: 'Accelerated client onboarding and increased designer portfolio conversion by 50%.'
   }
 ]
 
-// Development steps
+// Authentic Engineering Lifecycle
 const developmentSteps = [
   {
     number: 1,
-    title: 'Discovery',
-    description: 'Understanding requirements and business objectives'
+    title: 'Domain Architecture',
+    description: 'Deconstructing business requirements & data structures'
   },
   {
     number: 2,
-    title: 'Design',
-    description: 'Creating architecture and user experience designs'
+    title: 'API & Schema Design',
+    description: 'Designing resilient REST APIs & PostgreSQL/Redis schemas'
   },
   {
     number: 3,
-    title: 'Development',
-    description: 'Building clean, scalable, and maintainable code'
+    title: 'Full-Stack Build',
+    description: 'Developing reactive Vue 3 / Flutter UIs & Go / FastAPI logic'
   },
   {
     number: 4,
-    title: 'Deployment',
-    description: 'Launching and maintaining production applications'
+    title: 'Security & Cloud Deploy',
+    description: 'Conducting security audits, CI/CD pipelines & Vercel/Docker deploy'
   }
 ]
 
@@ -208,37 +208,37 @@ const services = [
     name: 'Full-Stack Development',
     icon: 'i-heroicons-code-bracket',
     description: 'End-to-end application development from frontend to backend',
-    tags: ['Vue.js', 'Flutter', 'Go', 'API Design']
+    tags: ['Vue.js 3', 'Flutter', 'Go', 'FastAPI']
   },
   {
     name: 'Mobile App Development',
     icon: 'i-heroicons-device-phone-mobile',
-    description: 'Native and cross-platform mobile applications',
-    tags: ['Flutter', 'Kotlin', 'React Native', 'PWA']
+    description: 'Native Android and cross-platform mobile applications',
+    tags: ['Flutter', 'Kotlin', 'Jetpack Compose', 'PWA']
   },
   {
-    name: 'API Development',
+    name: 'API Development & Backend',
     icon: 'i-heroicons-server',
     description: 'RESTful APIs and microservices architecture',
-    tags: ['Go', 'FastAPI', 'GraphQL', 'Docker']
+    tags: ['Go (Golang)', 'FastAPI', 'PostgreSQL', 'Docker']
   },
   {
     name: 'Machine Learning Integration',
     icon: 'i-heroicons-cpu-chip',
-    description: 'ML model integration and deployment',
-    tags: ['TensorFlow', 'FastAPI', 'Python', 'MLOps']
+    description: 'ML model integration and automated inference pipelines',
+    tags: ['TensorFlow', 'FastAPI', 'Python', 'Predictive Models']
   },
   {
     name: 'Cybersecurity Consulting',
     icon: 'i-heroicons-shield-check',
-    description: 'Security audits and implementation',
-    tags: ['Security Audits', 'Penetration Testing', 'Compliance']
+    description: 'Security audits, RBAC implementation, and vulnerability remediation',
+    tags: ['Security Audits', 'RBAC', 'Data Encryption', 'Compliance']
   },
   {
-    name: 'Technical Consulting',
+    name: 'Technical Architecture Strategy',
     icon: 'i-heroicons-light-bulb',
-    description: 'Architecture design and technology strategy',
-    tags: ['System Design', 'Tech Stack', 'Best Practices']
+    description: 'System design, database optimization, and tech stack selection',
+    tags: ['System Design', 'Schema Design', 'Performance Audits']
   }
 ]
 </script>

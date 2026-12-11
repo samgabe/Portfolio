@@ -3,6 +3,7 @@
     @click="toggleTheme"
     class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-200 transition-colors focus-ring"
     :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+    :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
   >
     <Transition
       enter-active-class="transition duration-200 ease-out"

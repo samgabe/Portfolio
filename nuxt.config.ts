@@ -45,6 +45,8 @@ export default defineNuxtConfig({
 
   // Runtime config
   runtimeConfig: {
+    resendApiKey: process.env.NUXT_RESEND_API_KEY || process.env.RESEND_API_KEY || '',
+    toEmail: process.env.TO_EMAIL || 'samgabe1998@gmail.com',
     public: {
       githubUrl: 'https://github.com/samgabe',
       portfolioUrl: 'https://sambuilds.co.ke'

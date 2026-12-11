@@ -24,22 +24,34 @@
             <div 
               v-for="contact in contactInfo" 
               :key="contact.label"
-              class="flex items-center space-x-4 p-4 card"
+              class="flex items-center justify-between p-4 card"
             >
-              <div class="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                <Icon :name="contact.icon" class="w-6 h-6 text-white" />
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Icon :name="contact.icon" class="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h4 class="font-semibold">{{ contact.label }}</h4>
+                  <a
+                    v-if="contact.label === 'Email'"
+                    :href="`mailto:${contact.value}`"
+                    class="text-caption text-primary-500 hover:text-primary-600 transition-colors"
+                  >
+                    {{ contact.value }}
+                  </a>
+                  <p v-else class="text-caption">{{ contact.value }}</p>
+                </div>
               </div>
-              <div>
-                <h4 class="font-semibold">{{ contact.label }}</h4>
-                <a
-                  v-if="contact.label === 'Email'"
-                  :href="`mailto:${contact.value}`"
-                  class="text-caption text-primary-500 hover:text-primary-600 transition-colors"
-                >
-                  {{ contact.value }}
-                </a>
-                <p v-else class="text-caption">{{ contact.value }}</p>
-              </div>
+
+              <button
+                v-if="contact.label === 'Email'"
+                @click="copyEmail(contact.value)"
+                class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-200 text-gray-500 hover:text-primary-500 transition-colors focus-ring"
+                title="Copy email address"
+                aria-label="Copy email address"
+              >
+                <Icon name="i-heroicons-document-duplicate" class="w-5 h-5" />
+              </button>
             </div>
           </div>
 
@@ -139,6 +151,14 @@
               <p class="text-green-700 dark:text-green-300">Message sent successfully! I'll get back to you within 24 hours.</p>
             </div>
           </div>
+
+          <!-- Error Message -->
+          <div v-if="errorMessage" class="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+            <div class="flex items-center space-x-2">
+              <Icon name="i-heroicons-exclamation-triangle" class="w-5 h-5 text-red-500 flex-shrink-0" />
+              <p class="text-red-700 dark:text-red-300 text-sm">{{ errorMessage }}</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -159,6 +179,26 @@
         </div>
       </div>
     </div>
+
+    <!-- Floating Toast Notification -->
+    <Teleport to="body">
+      <Transition
+        enter-active-class="transition duration-300 ease-out"
+        enter-from-class="transform translate-y-8 opacity-0"
+        enter-to-class="transform translate-y-0 opacity-100"
+        leave-active-class="transition duration-200 ease-in"
+        leave-from-class="transform translate-y-0 opacity-100"
+        leave-to-class="transform translate-y-8 opacity-0"
+      >
+        <div
+          v-if="showToast"
+          class="fixed bottom-6 right-6 z-50 flex items-center space-x-3 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-gray-800"
+        >
+          <Icon name="i-heroicons-check-circle" class="w-5 h-5 text-green-400 flex-shrink-0" />
+          <span class="text-sm font-medium">{{ toastMessage }}</span>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
@@ -173,6 +213,25 @@ const form = ref({
 
 const isSubmitting = ref(false)
 const showSuccess = ref(false)
+const errorMessage = ref('')
+
+const showToast = ref(false)
+const toastMessage = ref('')
+
+const copyEmail = async (email) => {
+  if (process.client) {
+    try {
+      await navigator.clipboard.writeText(email)
+      toastMessage.value = 'Email address copied to clipboard!'
+      showToast.value = true
+      setTimeout(() => {
+        showToast.value = false
+      }, 3000)
+    } catch (e) {
+      console.error('Failed to copy email:', e)
+    }
+  }
+}
 
 // Contact information
 const contactInfo = [
@@ -206,14 +265,9 @@ const socialLinks = [
     url: 'https://sambuilds.co.ke'
   },
   {
-    name: 'LinkedIn',
-    icon: 'i-simple-icons-linkedin',
-    url: '#'
-  },
-  {
-    name: 'Twitter',
-    icon: 'i-simple-icons-x',
-    url: '#'
+    name: 'Email',
+    icon: 'i-heroicons-envelope',
+    url: 'mailto:sam@sambuilds.co.ke'
   }
 ]
 
@@ -230,33 +284,30 @@ const services = [
 // Handle form submission
 const handleSubmit = async () => {
   isSubmitting.value = true
+  errorMessage.value = ''
+  showSuccess.value = false
 
   try {
-    const subject = encodeURIComponent(form.value.subject || 'Portfolio inquiry')
-    const body = encodeURIComponent(
-      `Name: ${form.value.name}\nEmail: ${form.value.email}\n\nMessage:\n${form.value.message}`
-    )
+    const response = await $fetch('/api/contact', {
+      method: 'POST',
+      body: form.value
+    })
 
-    window.location.href = `mailto:sam@sambuilds.co.ke?subject=${subject}&body=${body}`
-
-    await new Promise(resolve => setTimeout(resolve, 800))
-
-    showSuccess.value = true
-
-    form.value = {
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
+    if (response && response.success) {
+      showSuccess.value = true
+      form.value = {
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+      }
+      setTimeout(() => {
+        showSuccess.value = false
+      }, 6000)
     }
-    
-    // Hide success message after 5 seconds
-    setTimeout(() => {
-      showSuccess.value = false
-    }, 5000)
-    
   } catch (error) {
     console.error('Error sending message:', error)
+    errorMessage.value = error.data?.statusMessage || error.message || 'Failed to submit message. Please try again.'
   } finally {
     isSubmitting.value = false
   }

@@ -11,6 +11,9 @@
       <div
         v-if="show"
         class="fixed inset-0 z-50 flex items-center justify-center p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-project-title"
         @click="closeModal"
       >
         <!-- Backdrop -->
@@ -18,24 +21,27 @@
         
         <!-- Modal Content -->
         <div
-          class="relative bg-white dark:bg-dark-100 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+          class="relative bg-white dark:bg-dark-100 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
           @click.stop
         >
           <!-- Close Button -->
           <button
             @click="closeModal"
-            class="absolute top-4 right-4 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-200 transition-colors z-10"
+            class="absolute top-4 right-4 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-200 transition-colors z-10 focus-ring"
+            aria-label="Close modal"
           >
             <Icon name="i-heroicons-x-mark" class="w-6 h-6" />
           </button>
 
           <!-- Project Header -->
           <div class="relative h-64 overflow-hidden">
-            <img
+            <NuxtImg
               v-if="project.image && !imageError"
               :src="project.image"
               :alt="`${project.name} preview`"
               class="w-full h-full object-cover"
+              format="webp"
+              quality="85"
               @error="handleImageError"
             />
             <div 
@@ -57,7 +63,7 @@
           <!-- Project Content -->
           <div class="p-8">
             <div class="mb-6">
-              <h2 class="heading-xl mb-2">{{ project.name }}</h2>
+              <h2 id="modal-project-title" class="heading-xl mb-2">{{ project.name }}</h2>
               <p class="text-body">{{ project.description }}</p>
             </div>
 
@@ -180,12 +186,23 @@ const handleImageError = () => {
 }
 
 // Reset error when project changes
-watch(() => props.project, () => {
+watch(() => props.project, (newProject) => {
   imageError.value = false
-})
+  if (process.client) {
+    if (newProject) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+  }
+}, { immediate: true })
 
-// Close on escape key
+// Lock scroll on mount & handle escape key
 onMounted(() => {
+  if (process.client && props.project) {
+    document.body.style.overflow = 'hidden'
+  }
+
   const handleEscape = (e) => {
     if (e.key === 'Escape') {
       closeModal()
@@ -196,6 +213,10 @@ onMounted(() => {
   
   onUnmounted(() => {
     document.removeEventListener('keydown', handleEscape)
+    if (process.client) {
+      document.body.style.overflow = ''
+    }
   })
 })
 </script>
+

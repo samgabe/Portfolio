@@ -26,21 +26,28 @@
       </div>
 
       <!-- Projects Grid -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <TransitionGroup
+        name="project-grid"
+        tag="div"
+        class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
         <div 
           v-for="project in filteredProjects" 
           :key="project.name"
-          class="card hover:shadow-glow transition-all duration-300 group cursor-pointer"
+          class="card hover:shadow-glow transition-all duration-300 group cursor-pointer flex flex-col justify-between"
           @click="selectedProject = project"
         >
           <!-- Project Header -->
           <div class="relative h-48 overflow-hidden group">
-            <img
+            <NuxtImg
               v-if="project.image && !imageErrors[project.name]"
               :src="project.image"
               :alt="`${project.name} preview`"
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
               loading="lazy"
+              format="webp"
+              quality="85"
+              sizes="sm:100vw md:50vw lg:33vw"
               @error="handleImageError"
             />
             <div 
@@ -68,59 +75,63 @@
           </div>
 
           <!-- Project Content -->
-          <div class="p-6">
-            <h3 class="heading-sm mb-2 group-hover:text-primary-500 transition-colors">
-              {{ project.name }}
-            </h3>
-            <p class="text-caption mb-4 line-clamp-2">
-              {{ project.description }}
-            </p>
-            
-            <!-- Technologies -->
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span 
-                v-for="tech in project.technologies" 
-                :key="tech"
-                class="tech-badge text-xs"
-              >
-                {{ tech }}
-              </span>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="heading-sm mb-2 group-hover:text-primary-500 transition-colors">
+                {{ project.name }}
+              </h3>
+              <p class="text-caption mb-4 line-clamp-2">
+                {{ project.description }}
+              </p>
+
+              <!-- Technologies -->
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  v-for="tech in project.technologies"
+                  :key="tech"
+                  class="tech-badge text-xs"
+                >
+                  {{ tech }}
+                </span>
+              </div>
             </div>
 
-            <!-- Project Links -->
-            <div class="flex space-x-4">
-              <a
-                v-if="project.github"
-                :href="project.github"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gray-600 dark:text-dark-600 hover:text-primary-500 transition-colors text-sm"
-                @click.stop
-              >
-                <Icon name="i-simple-icons-github" class="w-4 h-4 inline mr-1" />
-                Code
-              </a>
-              <a
-                v-if="project.live"
-                :href="project.live"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gray-600 dark:text-dark-600 hover:text-primary-500 transition-colors text-sm"
-                @click.stop
-              >
-                <Icon name="i-heroicons-arrow-top-right-on-square" class="w-4 h-4 inline mr-1" />
-                Live Demo
-              </a>
-            </div>
+            <div>
+              <!-- Project Links -->
+              <div class="flex space-x-4 mb-4">
+                <a
+                  v-if="project.github"
+                  :href="project.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gray-600 dark:text-dark-600 hover:text-primary-500 transition-colors text-sm font-medium"
+                  @click.stop
+                >
+                  <Icon name="i-simple-icons-github" class="w-4 h-4 inline mr-1" />
+                  Code
+                </a>
+                <a
+                  v-if="project.live && project.live !== '#'"
+                  :href="project.live"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gray-600 dark:text-dark-600 hover:text-primary-500 transition-colors text-sm font-medium"
+                  @click.stop
+                >
+                  <Icon name="i-heroicons-arrow-top-right-on-square" class="w-4 h-4 inline mr-1" />
+                  Live Demo
+                </a>
+              </div>
 
-            <!-- Project Stats -->
-            <div class="mt-4 pt-4 border-t border-gray-200 dark:border-dark-300 flex justify-between text-xs text-gray-500">
-              <span>{{ project.industry }}</span>
-              <span>{{ project.duration }}</span>
+              <!-- Project Stats -->
+              <div class="pt-4 border-t border-gray-200 dark:border-dark-300 flex justify-between text-xs text-gray-500">
+                <span>{{ project.industry }}</span>
+                <span>{{ project.duration }}</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </TransitionGroup>
 
       <!-- View All Projects -->
       <div class="text-center mt-12">

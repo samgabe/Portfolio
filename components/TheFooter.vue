@@ -10,8 +10,8 @@
             </div>
             <span class="font-bold text-xl">Sam Dev Builds</span>
           </div>
-          <p class="text-gray-300 mb-4 max-w-md">
-            Building tomorrow's solutions, today! Exceptional full-stack development with modern technologies and innovative approaches.
+          <p class="text-gray-300 mb-4 max-w-md text-sm leading-relaxed">
+            Engineering fast, secure, and scalable web, mobile, and backend systems for agriculture, fintech, HR, and digital transformation.
           </p>
           <div class="flex space-x-4">
             <a
@@ -30,12 +30,12 @@
 
         <!-- Quick Links -->
         <div>
-          <h3 class="font-semibold mb-4">Quick Links</h3>
+          <h3 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-400">Quick Links</h3>
           <ul class="space-y-2">
             <li v-for="link in quickLinks" :key="link.name">
               <a
                 :href="link.url"
-                class="text-gray-300 hover:text-white transition-colors duration-200"
+                class="text-gray-300 hover:text-white transition-colors duration-200 text-sm"
               >
                 {{ link.name }}
               </a>
@@ -45,9 +45,9 @@
 
         <!-- Services -->
         <div>
-          <h3 class="font-semibold mb-4">Services</h3>
+          <h3 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-400">Services</h3>
           <ul class="space-y-2">
-            <li v-for="service in services" :key="service" class="text-gray-300">
+            <li v-for="service in services" :key="service" class="text-gray-300 text-sm">
               {{ service }}
             </li>
           </ul>
@@ -60,13 +60,8 @@
           <p class="text-gray-400 text-sm">
             © {{ currentYear }} Sam Dev Builds. All rights reserved.
           </p>
-          <div class="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">
-              Terms of Service
-            </a>
+          <div class="flex space-x-6 mt-4 md:mt-0 text-sm text-gray-400">
+            <span>Kenya 🇰🇪 • Remote Worldwide</span>
           </div>
         </div>
       </div>
@@ -91,22 +86,19 @@ const socialLinks = [
     url: 'https://sambuilds.co.ke'
   },
   {
-    name: 'LinkedIn',
-    icon: 'i-simple-icons-linkedin',
-    url: '#'
-  },
-  {
-    name: 'Twitter',
-    icon: 'i-simple-icons-x',
-    url: '#'
+    name: 'Email',
+    icon: 'i-heroicons-envelope',
+    url: 'mailto:sam@sambuilds.co.ke'
   }
 ]
 
 // Quick links
 const quickLinks = [
+  { name: 'Home', url: '#home' },
   { name: 'About', url: '#about' },
   { name: 'Skills', url: '#skills' },
   { name: 'Projects', url: '#projects' },
+  { name: 'Experience', url: '#experience' },
   { name: 'Contact', url: '#contact' }
 ]
 
@@ -114,8 +106,9 @@ const quickLinks = [
 const services = [
   'Full-Stack Development',
   'Mobile App Development',
-  'API Development',
+  'API & Microservices Backend',
   'Machine Learning Integration',
   'Cybersecurity Consulting'
 ]
 </script>
+

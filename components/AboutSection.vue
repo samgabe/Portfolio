@@ -4,7 +4,7 @@
       <div class="text-center mb-16">
         <h2 class="heading-lg gradient-text mb-4">About Me</h2>
         <p class="text-body max-w-2xl mx-auto">
-          Passionate developer with a track record of delivering exceptional solutions across diverse industries
+          Full-stack software engineer & cybersecurity consultant building robust digital infrastructure across emerging sectors
         </p>
       </div>
 
@@ -15,24 +15,23 @@
             <p>
               I'm a full-stack developer and cybersecurity consultant based in Kenya, with a passion for 
               building innovative, scalable solutions that solve real-world problems. My journey in tech 
-              has been driven by curiosity and a desire to create impactful applications that make a difference.
+              has been driven by curiosity and a commitment to creating impactful applications that drive business growth.
             </p>
             
             <p>
-              With extensive experience across multiple industries including Agriculture, FinTech, HR Management, 
-              and Church Administration, I've developed a deep understanding of diverse business needs and 
-              how technology can address them effectively.
+              With extensive experience spanning Agriculture Tech, FinTech, HR Management,
+              and Community Administration, I specialize in bridging complex backend systems with fast, intuitive mobile and web frontends.
             </p>
           </div>
 
-          <!-- Key Attributes -->
+          <!-- Core Technical Pillars -->
           <div class="grid grid-cols-2 gap-6">
-            <div v-for="attribute in attributes" :key="attribute.title" class="text-center p-6 card">
-              <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                <Icon :name="attribute.icon" class="w-8 h-8 text-white" />
+            <div v-for="pillar in corePillars" :key="pillar.title" class="text-center p-6 card hover:shadow-glow transition-all duration-300">
+              <div class="w-14 h-14 bg-gradient-primary rounded-xl flex items-center justify-center mx-auto mb-4 shadow-glow">
+                <Icon :name="pillar.icon" class="w-7 h-7 text-white" />
               </div>
-              <h3 class="font-semibold mb-2">{{ attribute.title }}</h3>
-              <p class="text-caption">{{ attribute.description }}</p>
+              <h3 class="font-semibold text-sm mb-1.5">{{ pillar.title }}</h3>
+              <p class="text-caption text-xs">{{ pillar.description }}</p>
             </div>
           </div>
         </div>
@@ -41,10 +40,10 @@
         <div class="space-y-8">
           <!-- Experience Card -->
           <div class="card p-8">
-            <h3 class="heading-md mb-6 text-center">Experience Overview</h3>
+            <h3 class="heading-md mb-6 text-center">Core Technical Capabilities</h3>
             <div class="space-y-6">
               <div v-for="stat in experienceStats" :key="stat.label" class="flex items-center justify-between">
-                <span class="font-medium">{{ stat.label }}</span>
+                <span class="font-medium text-sm">{{ stat.label }}</span>
                 <div class="flex items-center space-x-2">
                   <div class="w-32 bg-gray-200 dark:bg-dark-300 rounded-full h-2">
                     <div 
@@ -52,7 +51,7 @@
                       :style="{ width: stat.percentage + '%' }"
                     ></div>
                   </div>
-                  <span class="text-sm font-semibold text-primary-500">{{ stat.value }}</span>
+                  <span class="text-xs font-semibold text-primary-500">{{ stat.value }}</span>
                 </div>
               </div>
             </div>
@@ -63,11 +62,11 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center space-x-3">
                 <Icon name="i-heroicons-map-pin" class="w-5 h-5 text-primary-500" />
-                <span>Kenya 🇰🇪</span>
+                <span class="font-medium text-sm">Kenya 🇰🇪</span>
               </div>
               <div class="flex items-center space-x-3">
                 <Icon name="i-heroicons-globe-alt" class="w-5 h-5 text-accent-500" />
-                <span>Remote Available</span>
+                <span class="font-medium text-sm">Global Remote</span>
               </div>
             </div>
             <div class="mt-4 pt-4 border-t border-gray-200 dark:border-dark-300">
@@ -82,7 +81,7 @@
 
       <!-- Technologies I Love -->
       <div class="mt-16">
-        <h3 class="heading-md text-center mb-8">Technologies I Work With</h3>
+        <h3 class="heading-md text-center mb-8">Technologies I Build With</h3>
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
           <div 
             v-for="tech in favoriteTech" 
@@ -99,46 +98,47 @@
 </template>
 
 <script setup>
-// Key attributes
-const attributes = [
+// Core technical pillars
+const corePillars = [
   {
-    title: 'Problem Solver',
-    icon: 'i-heroicons-light-bulb',
-    description: 'Creative solutions to complex challenges'
+    title: 'Scalable Backends',
+    icon: 'i-heroicons-server',
+    description: 'High-throughput Go & FastAPI REST microservices'
   },
   {
-    title: 'Detail Oriented',
-    icon: 'i-heroicons-magnifying-glass',
-    description: 'Precision in every line of code'
+    title: 'Cross-Platform Mobile',
+    icon: 'i-heroicons-device-phone-mobile',
+    description: 'Production Flutter & Jetpack Compose mobile apps'
   },
   {
-    title: 'Fast Learner',
-    icon: 'i-heroicons-academic-cap',
-    description: 'Quickly adapt to new technologies'
+    title: 'On-Device & Cloud ML',
+    icon: 'i-heroicons-cpu-chip',
+    description: 'TensorFlow yield & predictive model integration'
   },
   {
-    title: 'Team Player',
-    icon: 'i-heroicons-users',
-    description: 'Collaborative approach to development'
+    title: 'Security & Privacy',
+    icon: 'i-heroicons-shield-check',
+    description: 'Cybersecurity audits, RBAC & data protection'
   }
 ]
 
 // Experience stats
 const experienceStats = [
-  { label: 'Full-Stack Development', value: 'Expert', percentage: 95 },
-  { label: 'Mobile Development', value: 'Advanced', percentage: 85 },
-  { label: 'API Development', value: 'Expert', percentage: 90 },
-  { label: 'Machine Learning', value: 'Intermediate', percentage: 70 },
-  { label: 'Cybersecurity', value: 'Advanced', percentage: 80 }
+  { label: 'Full-Stack Web (Vue 3/Nuxt)', value: 'Expert', percentage: 95 },
+  { label: 'Mobile (Flutter/Kotlin)', value: 'Advanced', percentage: 88 },
+  { label: 'Backend APIs (Go/Python)', value: 'Expert', percentage: 92 },
+  { label: 'Machine Learning (FastAPI/TF)', value: 'Advanced', percentage: 80 },
+  { label: 'Cybersecurity Audits & Auth', value: 'Advanced', percentage: 85 }
 ]
 
 // Favorite technologies
 const favoriteTech = [
-  { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs' },
+  { name: 'Vue.js 3', icon: 'i-simple-icons-vuedotjs' },
   { name: 'Flutter', icon: 'i-simple-icons-flutter' },
-  { name: 'Go', icon: 'i-simple-icons-go' },
-  { name: 'Python', icon: 'i-simple-icons-python' },
+  { name: 'Go (Golang)', icon: 'i-simple-icons-go' },
+  { name: 'FastAPI', icon: 'i-simple-icons-fastapi' },
   { name: 'TailwindCSS', icon: 'i-simple-icons-tailwindcss' },
-  { name: 'Nuxt', icon: 'i-simple-icons-nuxtdotjs' }
+  { name: 'Nuxt 4', icon: 'i-simple-icons-nuxtdotjs' }
 ]
 </script>
+
